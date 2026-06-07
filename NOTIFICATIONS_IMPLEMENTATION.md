@@ -1,6 +1,6 @@
-# 📋 Personal Notifications Bell - Complete Implementation Summary
+# Personal Notifications Bell - Complete Implementation Summary
 
-## 🎯 Overview
+##Overview
 
 A fully-functional notifications system has been implemented for the BWEST College application with support for three key notification types:
 - **Grade Posted** - When faculty posts student grades

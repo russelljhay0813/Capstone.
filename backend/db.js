@@ -41,6 +41,17 @@ export function get(db, sql, params = []) {
   });
 }
 
+async function columnExists(db, table, column) {
+  const rows = await all(db, `PRAGMA table_info(${table})`);
+  return rows.some((row) => row.name === column);
+}
+
+async function addColumnIfMissing(db, table, column, type) {
+  if (!(await columnExists(db, table, column))) {
+    await run(db, `ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  }
+}
+
 export async function initDb(db) {
   await run(db, `PRAGMA foreign_keys = ON`);
 
@@ -65,21 +76,65 @@ export async function initDb(db) {
       studentId TEXT UNIQUE NOT NULL,
       firstName TEXT NOT NULL,
       lastName TEXT NOT NULL,
+      middleName TEXT,
+      suffix TEXT,
       email TEXT UNIQUE NOT NULL,
       password TEXT NOT NULL,
+      gender TEXT,
+      dob TEXT,
+      age INTEGER,
+      civilStatus TEXT,
+      nationality TEXT,
+      religion TEXT,
       educationLevel TEXT NOT NULL,
       program TEXT,
       yearLevel TEXT,
       gradeLevel TEXT,
       strand TEXT,
+      studentType TEXT,
+      academicYear TEXT,
+      semester TEXT,
+      section TEXT,
+      previousSchool TEXT,
+      lastGrade TEXT,
       contactNumber TEXT,
-      address TEXT,
+      city TEXT,
+      province TEXT,
+      zip TEXT,
+      fatherName TEXT,
+      fatherOccupation TEXT,
+      fatherContact TEXT,
+      motherName TEXT,
+      motherOccupation TEXT,
+      motherContact TEXT,
+      guardianName TEXT,
+      guardianOccupation TEXT,
+      guardianContact TEXT,
+      guardianRelation TEXT,
+      parentName TEXT,
+      parentContact TEXT,
+      parentAddress TEXT,
+      emergencyName TEXT,
+      emergencyContact TEXT,
+      emergencyAddress TEXT,
+      emergencyRelation TEXT,
       status TEXT NOT NULL,
       submittedAt TEXT NOT NULL,
       reviewedAt TEXT,
       reviewNote TEXT
     )`,
   );
+  await addColumnIfMissing(db, "students", "fatherName", "TEXT");
+  await addColumnIfMissing(db, "students", "fatherOccupation", "TEXT");
+  await addColumnIfMissing(db, "students", "fatherContact", "TEXT");
+  await addColumnIfMissing(db, "students", "motherName", "TEXT");
+  await addColumnIfMissing(db, "students", "motherOccupation", "TEXT");
+  await addColumnIfMissing(db, "students", "motherContact", "TEXT");
+  await addColumnIfMissing(db, "students", "guardianName", "TEXT");
+  await addColumnIfMissing(db, "students", "guardianOccupation", "TEXT");
+  await addColumnIfMissing(db, "students", "guardianContact", "TEXT");
+  await addColumnIfMissing(db, "students", "guardianRelation", "TEXT");
+  await addColumnIfMissing(db, "students", "emergencyAddress", "TEXT");
 
   await run(
     db,

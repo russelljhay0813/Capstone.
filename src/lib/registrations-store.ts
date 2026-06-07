@@ -5,6 +5,7 @@ import {
   updateStudent,
   loginStudent,
   type StudentRegistration as ApiStudentRegistration,
+  type StudentRegistrationPayload,
 } from "./api";
 
 export type RegistrationStatus = "pending" | "approved" | "rejected";
@@ -46,7 +47,7 @@ export async function emailExists(email: string): Promise<boolean> {
 }
 
 export async function submitRegistration(
-  data: Omit<StudentRegistration, "id" | "studentId" | "status" | "submittedAt">,
+  data: StudentRegistrationPayload,
 ): Promise<StudentRegistration> {
   const created = await createStudent(data);
   broadcastUpdate();
